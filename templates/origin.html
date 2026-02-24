@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+//način da inporamo jquery
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Met Kovanca:</h1>
+    <div id="coin"> Pritisni gumb za met kovanca </div>
+    <input type="text" name="" id="vrednost">
+    <img id="slika" src="" alt="Slika" id="slika">
+    <button onclick="btnClick()" type="button">Flip ME:)</button>
+
+
+</body>
+
+</html>
+<script>
+    // Funkcija, ki se izvede ob kliku na gumb
+    function btnClick() {
+        var divCoin = document.getElementById("coin");  // Izberemo div za prikaz statusa
+        var inputText = document.getElementById("vrednost").value;  // Preberemo vrednost iz inputa
+        console.log(inputText);  // Izpisujemo vrednost v konzolo
+
+        // Izvedemo AJAX zahtevo za pridobivanje podatkov iz Flask-a
+        $.ajax({
+            url: "/coinData",  // Pot do tvoje Flask funkcije
+            data: {
+                vrednost: inputText  // Pošljemo vrednost iz inputa kot parameter
+            },
+            success: function(result) {  // Če je klic uspešen
+                console.log(result);  // Izpisujemo rezultat v konzolo
+
+                // Posodobi status kovanca
+                divCoin.innerHTML = result.status;  
+
+                // Posodobi sliko kovanca
+                document.getElementById("slika").src = result.img;
+
+                // Posodobi besedilo statusa na strani
+                document.getElementById("status").textContent = "Stanje: " + result.status;
+            },
+            error: function(error) {  // Če pride do napake pri klicu
+                console.error("Napaka pri pridobivanju podatkov:", error);
+            }
+        });
+    }
+</script>

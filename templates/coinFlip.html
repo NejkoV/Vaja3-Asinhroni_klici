@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <!-- Način za vključitev jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>Met Kovanca</title>
+    
+    <!-- Dodaj CSS za boljši izgled strani -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #coin {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #e0e0e0;
+            color: #333;
+            width: 80%;
+            max-width: 300px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 300px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #slika {
+            margin-top: 30px;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        #status {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Met Kovanca</h1>
+
+    <div id="coin">Pritisni gumb za met kovanca!</div>
+    
+    <!-- Vnosno polje za uporabnika -->
+    <input type="text" id="vrednost" placeholder="Vnesite vrednost (neobvezno)">
+    
+    <!-- Slika kovanca -->
+    <img id="slika" src="" alt="Slika kovanca" />
+    
+    <!-- Gumb za met kovanca -->
+    <button onclick="btnClick()">Flip ME :)</button>
+
+    <div id="status"></div> <!-- To je mesto za prikaz statusa kovanca -->
+
+    <script>
+        // Funkcija, ki se izvede ob kliku na gumb
+        function btnClick() {
+            var divCoin = document.getElementById("coin");  // Izberemo div za prikaz statusa
+            var inputText = document.getElementById("vrednost").value;  // Preberemo vrednost iz inputa
+            console.log(inputText);  // Izpisujemo vrednost v konzolo
+
+            // Izvedemo AJAX zahtevo za pridobivanje podatkov iz Flask-a
+            $.ajax({
+                url: "/coinData",  // Pot do tvoje Flask funkcije
+                data: {
+                    vrednost: inputText  // Pošljemo vrednost iz inputa kot parameter
+                },
+                success: function(result) {  // Če je klic uspešen
+                    console.log(result);  // Izpisujemo rezultat v konzolo
+
+                    // Posodobi status kovanca
+                    divCoin.innerHTML = result.status;  
+
+                    // Posodobi sliko kovanca
+                    document.getElementById("slika").src = result.img;
+
+                    // Posodobi besedilo statusa na strani
+                    document.getElementById("status").textContent = "Stanje: " + result.status;
+                },
+                error: function(error) {  // Če pride do napake pri klicu
+                    console.error("Napaka pri pridobivanju podatkov:", error);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
